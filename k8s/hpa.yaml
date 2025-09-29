@@ -1,20 +1,20 @@
 #  Автоскейлинг по CPU
 
-apiVersion: autoscaling/v2
-kind: HorizontalPodAutoscaler
+apiVersion: autoscaling/v2             # Версия API для HPA
+kind: HorizontalPodAutoscaler          # Тип объекта — HPA, управляет масштабированием подов
 metadata:
-  name: webapp-hpa
+  name: webapp-hpa                     # имя объекта
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: webapp-deployment
+    name: webapp-deployment            # указывает к чему привязан HPA, в данном случае управляет Deployment webapp-deployment
   minReplicas: 2                       # ночью минимум 2 пода
   maxReplicas: 4                       # при нагрузке увеличится до 4
-  metrics:
+  metrics:                             # указывает по каким метрикам масштабируется
     - type: Resource
       resource:
-        name: cpu
+        name: cpu                      # выбранная метрика cpu
         target:
           type: Utilization
           averageUtilization: 50       # если поды загружены на 50% и выше — включается масштабирование

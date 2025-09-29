@@ -1,9 +1,9 @@
 # Описание подов приложения
 
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: apps/v1                                  # версия API для Deployment
+kind: Deployment                                     # тип объекта, создаёт и обновляет поды
 metadata:
-  name: webapp-deployment
+  name: webapp-deployment                            # имя Deploymenta
   labels:
     app: webapp
 spec:
@@ -13,14 +13,14 @@ spec:
       app: webapp
   template:
     metadata:
-      labels:
+      labels:                                         # для связки с другими объектами
         app: webapp
     spec:
       containers:
         - name: webapp
-          image: nginx:alpine
+          image: nginx:alpine                         # образ который запускается в контейнере
           ports:
-            - containerPort: 8080
+            - containerPort: 8080                     # контейнер слушает порт 8080
           resources:
             requests:
               cpu: "100m"                              # приложение в среднем потребляет ~0.1 CPU
@@ -30,7 +30,8 @@ spec:
               memory: "128Mi"                          # память остаётся фиксированной
           readinessProbe:                              # проверка готовности,чтобы трафик шёл только на готовый под
             httpGet:
-              path: /healthz
+              path: /healthz                           # Kubernetes отправляет HTTP-запрос на http://<pod>:8080/healthz, если под отвечает, значит он готов принимать трафик.
               port: 8080
-            initialDelaySeconds: 5
-            periodSeconds: 5
+            initialDelaySeconds: 5                     # ожидание 5 секунд после старта контейнера
+            periodSeconds: 5                           # проверка каждые 5 секунд
+

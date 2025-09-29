@@ -1,15 +1,15 @@
 # Доступ к приложению внутри кластера
 
-apiVersion: v1
-kind: Service
+apiVersion: v1                         # Версия API Kubernetes
+kind: Service                          # тип, сервис для доступа к подам
 metadata:
-  name: webapp-svc
-  labels:
+  name: webapp-svc                     # имя сервиса
+  labels:                              # метки, чтобы можно было группировать и находить объект
     app: webapp
 spec:
-  selector:
+  selector:                            # метка по которым сервис будет находить поды, к которым направлять трафик
     app: webapp
   ports:
     - port: 80
-      targetPort: 8080
+      targetPort: 8080                 # порт внутри контейнера, где слушает приложение
 

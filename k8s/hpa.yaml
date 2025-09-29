@@ -1,0 +1,20 @@
+#  Автоскейлинг по CPU
+
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: webapp-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: webapp-deployment
+  minReplicas: 2                       # ночью минимум 2 пода
+  maxReplicas: 4                       # при нагрузке увеличится до 4
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 50       # если поды загружены на 50% и выше — включается масштабирование

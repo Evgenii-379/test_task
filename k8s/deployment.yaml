@@ -1,0 +1,36 @@
+# Описание подов приложения
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webapp-deployment
+  labels:
+    app: webapp
+spec:
+  replicas: 2                                         # минимально держим 2 пода для отказоустойчивости
+  selector:
+    matchLabels:
+      app: webapp
+  template:
+    metadata:
+      labels:
+        app: webapp
+    spec:
+      containers:
+        - name: webapp
+          image: nginx:alpine
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: "100m"                              # приложение в среднем потребляет ~0.1 CPU
+              memory: "128Mi"                          # стабильно 128Мб
+            limits:
+              cpu: "500m"                              #  запас для первых запросов
+              memory: "128Mi"                          # память остаётся фиксированной
+          readinessProbe:                              # проверка готовности,чтобы трафик шёл только на готовый под
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
